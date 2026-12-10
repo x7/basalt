@@ -1,0 +1,17 @@
+select 1, 2.5, -3, 'text', true, false, null;
+select 1 + 2 * 3, (1 + 2) * 3, 7 / 2, 7 % 3, -7 / 2, -7 % 3, 7.0 / 2, 2 ^ 3, 1e3;
+select 'a' || 'b' || 'c', 'x' || 1, 1 || 'x';
+select 10 > 5, 10 < 5, 10 = 10, 10 <> 10, 'a' < 'b', null = null, null is null, 1 is not null;
+select 2147483647 + 1;
+select 9223372036854775807 + 1;
+select 5 between 1 and 10, 5 not between 6 and 10, 3 in (1, 2, 3), 4 not in (1, 2, 3), 4 in (1, null), 1 in (1, null);
+select true and null, false and null, true or null, false or null, not null::boolean;
+select 1 is distinct from null, null is not distinct from null, 1 is distinct from 1;
+select case 2 when 1 then 'one' when 2 then 'two' else 'many' end, case when null then 1 else 2 end;
+select abs(-5), abs(-5.5), ceil(4.1), floor(4.9), round(4.5), round(-4.5), round(2.345, 2), trunc(2.789, 1), sign(-3), mod(17, 5);
+select sqrt(16), power(2, 10), exp(0), ln(1), log(100), pi() > 3;
+select 1::text, '42'::int, '3.14'::numeric, 3.7::int, -3.5::int, '2024-02-29'::date, 'yes'::boolean, 12.5::float8;
+select cast('123' as bigint), cast(1.5 as numeric(5,2)), 'abc'::varchar(2), 'ab'::char(4) || '|';
+select 1.0 / 3.0, 2.0 / 3, 10::numeric / 4, 1 / 3.0, 100.0 / 7;
+select 0.1 + 0.2, 0.1::float8 + 0.2::float8, 1e100::float8, 1.5e-10::float8, 123456789012345678::float8;
+select greatest(3, 1, 2), least(3, 1, 2), greatest('a', 'c', 'b'), coalesce(null, null, 'x'), nullif(5, 5), nullif(5, 6);

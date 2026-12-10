@@ -1,0 +1,14 @@
+create table emp (id int primary key, name text, dept text, salary int, boss int);
+insert into emp values (1, 'ann', 'eng', 200, null), (2, 'ben', 'eng', 150, 1), (3, 'cat', 'ops', 120, 1), (4, 'dan', 'ops', 90, 3), (5, 'eve', 'eng', 150, 2);
+select name from emp e where salary > (select avg(salary) from emp where dept = e.dept) order by name;
+select name, (select name from emp b where b.id = e.boss) as boss from emp e order by id;
+select dept, max(salary) from emp group by dept having max(salary) > (select min(salary) * 2 from emp) order by dept;
+select name from emp where boss in (select id from emp where dept = 'eng') order by name;
+select name from emp where salary = (select max(salary) from emp);
+select * from (select dept, count(*) as n from emp group by dept) s where n > 2;
+select name from emp e where exists (select 1 from emp r where r.boss = e.id and r.salary > 100) order by 1;
+select (select count(*) from emp) as total, (select max(id) from emp) + 1 as next;
+select name, salary, salary - (select min(salary) from emp) as above_min from emp order by salary desc, name limit 3;
+select dept, name from emp e1 where salary = (select max(salary) from emp e2 where e2.dept = e1.dept) order by dept, name;
+select x from (select 1 as x union all select 2 union all select 3) s where x not in (select boss from emp where boss is not null) order by x;
+select x from (select 1 as x union all select 4) s where x not in (select boss from emp) order by x;

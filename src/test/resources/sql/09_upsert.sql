@@ -1,0 +1,14 @@
+create table kv (k text primary key, v int, n int default 0);
+insert into kv values ('a', 1), ('b', 2);
+insert into kv values ('a', 10) on conflict (k) do update set v = excluded.v, n = kv.n + 1;
+insert into kv values ('c', 3) on conflict (k) do update set v = excluded.v;
+insert into kv values ('b', 20) on conflict (k) do nothing;
+insert into kv values ('b', 20) on conflict do nothing;
+insert into kv values ('a', 99) on conflict (k) do update set v = excluded.v where kv.v < 5;
+insert into kv values ('a', 0) on conflict (k) do update set n = kv.n + 1 returning k, v, n;
+select * from kv order by k;
+insert into kv values ('z', 1) on conflict (v) do nothing;
+insert into kv select 'x' || g, g from (values (1), (2), (3)) s(g);
+select * from kv order by k;
+insert into kv (k) select k from kv on conflict (k) do update set n = kv.n + 100;
+select * from kv order by k;

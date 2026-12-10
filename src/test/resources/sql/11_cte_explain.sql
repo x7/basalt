@@ -1,0 +1,14 @@
+create table emp (id int primary key, name text not null, dept text, salary int);
+insert into emp select g, 'emp' || g, case when g % 3 = 0 then 'eng' when g % 3 = 1 then 'ops' else 'hr' end, 1000 + g * 10 from generate_series(1, 300) g;
+with d as (select dept, avg(salary) as a from emp group by dept) select dept, round(a, 2) from d order by dept;
+with x(n) as (select 1), y as (select n + 1 as m from x) select * from x, y;
+with big as (select * from emp where salary > 3900) select count(*), min(id) from big;
+with t as (select 1 as a), t2 as (select a * 10 as b from t) select b from t2 where b > 5;
+with emp as (select 42 as id) select * from emp;
+select * from (with q as (select 7 as v) select v * 2 as w from q) s;
+with a as (select 1), a as (select 2) select 1;
+with c(x, y) as (select 1) select * from c;
+explain (costs off) select * from emp where id = 42;
+explain (costs off) select name from emp where id = 42 and salary > 100;
+explain (costs off) select * from emp where salary > 2000 and dept = 'eng';
+explain (costs off) select * from emp where name like 'emp1%' or salary is null;
