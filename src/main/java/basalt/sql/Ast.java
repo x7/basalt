@@ -36,7 +36,7 @@ public final class Ast {
     public record IsBool(Node arg, boolean value, boolean not) implements Node {
     }
 
-    public record Between(Node arg, Node lo, Node hi, boolean not) implements Node {
+    public record Between(Node arg, Node lo, Node hi, boolean not, boolean symmetric) implements Node {
     }
 
     public record InList(Node arg, List<Node> items, boolean not) implements Node {

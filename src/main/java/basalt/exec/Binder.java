@@ -544,11 +544,18 @@ final class Binder {
 
     private Expr between(Ast.Between x) {
         Expr arg = bind(x.arg());
-        Expr lo = compare(">=", arg, bind(x.lo()));
-        Expr hi = compare("<=", arg, bind(x.hi()));
-        Expr both = new Expr.And(List.of(lo, hi));
+        Expr lo = bind(x.lo());
+        Expr hi = bind(x.hi());
+        Expr ret = inRange(arg, lo, hi);
+        if(x.symmetric()) {
+            ret = new Expr.Or(List.of(ret, inRange(arg, hi, lo)));
+        }
 
-        return x.not() ? new Expr.Not(both) : both;
+        return x.not() ? new Expr.Not(ret) : ret;
+    }
+
+    private Expr inRange(Expr arg, Expr lo, Expr hi) {
+        return new Expr.And(List.of(compare(">=", arg, lo), compare("<=", arg, hi)));
     }
 
     private Expr inList(Ast.InList x) {

@@ -736,11 +736,11 @@ public final class Parser {
 
     private Node predicateTail(Node l, boolean not) {
         if(accept("between")) {
-            accept("symmetric");
+            boolean symmetric = accept("symmetric");
             Node lo = otherOp();
             expect("and");
 
-            return new Between(l, lo, otherOp(), not);
+            return new Between(l, lo, otherOp(), not, symmetric);
         }
 
         if(accept("in")) {

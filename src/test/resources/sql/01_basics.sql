@@ -5,6 +5,7 @@ select 10 > 5, 10 < 5, 10 = 10, 10 <> 10, 'a' < 'b', null = null, null is null, 
 select 2147483647 + 1;
 select 9223372036854775807 + 1;
 select 5 between 1 and 10, 5 not between 6 and 10, 3 in (1, 2, 3), 4 not in (1, 2, 3), 4 in (1, null), 1 in (1, null);
+select 2 between symmetric 3 and 1, 5 between symmetric 3 and 1, 2 not between symmetric 3 and 1, 2 between symmetric 3 and null, 2 between 3 and 1;
 select true and null, false and null, true or null, false or null, not null::boolean;
 select 1 is distinct from null, null is not distinct from null, 1 is distinct from 1;
 select case 2 when 1 then 'one' when 2 then 'two' else 'many' end, case when null then 1 else 2 end;
