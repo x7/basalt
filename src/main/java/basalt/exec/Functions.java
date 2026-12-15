@@ -430,7 +430,9 @@ public final class Functions {
             return new BigDecimal(d).setScale(places, mode).doubleValue();
         }
 
-        return Values.toDecimal(v).setScale(Math.max(places, 0), mode).setScale(Math.max(places, 0), mode);
+        BigDecimal ret = Values.toDecimal(v).setScale(places, mode);
+
+        return ret.setScale(Math.max(places, 0));
     }
 
     private static Expr mod(List<Expr> args, Binder b) {

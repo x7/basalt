@@ -10,6 +10,7 @@ select true and null, false and null, true or null, false or null, not null::boo
 select 1 is distinct from null, null is not distinct from null, 1 is distinct from 1;
 select case 2 when 1 then 'one' when 2 then 'two' else 'many' end, case when null then 1 else 2 end;
 select abs(-5), abs(-5.5), ceil(4.1), floor(4.9), round(4.5), round(-4.5), round(2.345, 2), trunc(2.789, 1), sign(-3), mod(17, 5);
+select round(123.456, -1), round(155.5, -1), round(-155, -2), trunc(-199, -2), round(12.5, -5);
 select sqrt(16), power(2, 10), exp(0), ln(1), log(100), pi() > 3;
 select 1::text, '42'::int, '3.14'::numeric, 3.7::int, -3.5::int, '2024-02-29'::date, 'yes'::boolean, 12.5::float8;
 select cast('123' as bigint), cast(1.5 as numeric(5,2)), 'abc'::varchar(2), 'ab'::char(4) || '|';
