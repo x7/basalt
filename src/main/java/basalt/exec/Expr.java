@@ -416,11 +416,7 @@ public interface Expr {
                 return null;
             }
 
-            return text(a, l.type()) + text(b, r.type());
-        }
-
-        private static String text(Object v, Type t) {
-            return v instanceof String s ? s : Values.format(v, t);
+            return Values.asText(a, l.type()) + Values.asText(b, r.type());
         }
 
         @Override

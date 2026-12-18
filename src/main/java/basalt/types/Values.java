@@ -322,6 +322,14 @@ public final class Values {
         };
     }
 
+    public static String asText(Object v, Type t) {
+        if(v instanceof Boolean b) {
+            return b ? "true" : "false";
+        }
+
+        return v instanceof String s ? s : format(v, t);
+    }
+
     public static String formatFloat(double d) {
         if(Double.isNaN(d) || Double.isInfinite(d)) {
             return formatDouble(d, 6);
@@ -477,7 +485,7 @@ public final class Values {
         }
 
         if(to.isText()) {
-            String s = from.isText() || from == Type.UNKNOWN ? (String) v : format(v, from);
+            String s = asText(v, from);
             if(from == Type.BPCHAR && to != Type.BPCHAR) {
                 s = s.stripTrailing();
             }

@@ -296,10 +296,20 @@ public final class Functions {
     }
 
     private static Expr concat(List<Expr> args, Binder b, boolean ws) {
-        List<Expr> conv = args.stream().map(e -> b.cast(e, Type.TEXT, -1, true)).toList();
+        List<Expr> conv = args.stream().map(e -> outputText(e, b)).toList();
         Fn fn = new Fn(ws ? "concat_ws" : "concat", (a, c, e) -> concat(a, ws), false);
 
         return new Expr.Call(fn, conv, Type.TEXT);
+    }
+
+    private static Expr outputText(Expr arg, Binder b) {
+        if(arg.type() != Type.BOOL) {
+            return b.cast(arg, Type.TEXT, -1, true);
+        }
+
+        Fn out = new Fn("boolout", (a, c, e) -> Values.format(a[0], Type.BOOL), true);
+
+        return new Expr.Call(out, List.of(arg), Type.TEXT);
     }
 
     private static Object concat(Object[] a, boolean ws) {
