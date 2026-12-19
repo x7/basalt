@@ -372,16 +372,12 @@ public final class Functions {
             throw new SqlException(SqlException.UNDEFINED_FUNCTION, "function " + name + "(" + t.sqlName + ") does not exist");
         }
 
-        return call(name, (a, c, e) -> f.apply(a[0], null), args, t);
+        return call(name, (a, c, e) -> f.apply(a[0], t), args, t);
     }
 
-    private static Object abs(Object v, Object unused) {
+    private static Object abs(Object v, Object type) {
         if(v instanceof Long l) {
-            if(l == Long.MIN_VALUE) {
-                throw new SqlException(SqlException.OUT_OF_RANGE, "bigint out of range");
-            }
-
-            return Math.abs(l);
+            return l < 0 ? Arith.negate((Type) type, l) : l;
         }
 
         if(v instanceof Double d) {
